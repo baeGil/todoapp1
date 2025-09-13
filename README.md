@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#  Todo App
 
-## Getting Started
+Xây dựng với Next.js 14, cung cấp trải nghiệm người dùng mượt mà và giao diện hiện đại.
 
-First, run the development server:
+## Components
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework**: Next.js 14 với App Router
+- **Ngôn ngữ**: TypeScript
+- **Styling**: Tailwind CSS 4 + Tailwind Animate
+- **UI Components**: Radix UI Primitives
+- **Form Handling**: React Hook Form + Zod validation
+- **Icons**: Lucide React
+- **Charts**: Recharts
+- **Date Handling**: Date-fns + React Day Picker
+- **State Management**: React Context + Custom Hooks
+- **Notifications**: Sonner toasts
+
+## 📦 Cài đặt
+
+1. **Clone repository**:
+   ```bash
+   git clone https://github.com/baeGil/todoapp1.git
+   ```
+
+2. **Cài đặt dependencies**:
+   ```bash
+   npm install
+   # hoặc
+   yarn install
+   # hoặc
+   pnpm install
+   ```
+
+3. **Chạy development server**:
+   ```bash
+   npm run dev
+   # hoặc
+   yarn dev
+   # hoặc
+   pnpm dev
+   ```
+
+4. **Mở trình duyệt**: Truy cập [http://localhost:3000](http://localhost:3000)
+
+## 🏗️ Cấu trúc Dự án
+
+```
+todoapp3/
+├── app/                 # Next.js App Router pages
+├── components/         # React components
+│   ├── ui/            # UI components (Radix-based)
+│   └── *.tsx          # Feature components
+├── contexts/          # React Context providers
+├── hooks/            # Custom React hooks
+├── lib/              # Utility functions và configs
+├── public/           # Static assets
+├── styles/           # Global styles
+└── docs/             # Documentation
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Tính năng Chính
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 📋 Quản lý Công việc
+- Tạo, chỉnh sửa, xóa và đánh dấu hoàn thành task
+- Phân loại công việc theo danh mục
+- Ưu tiên và deadline tracking
+- Tìm kiếm và lọc công việc
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### ⏰ Pomodoro Timer
+- Bộ đếm thời gian Pomodoro tích hợp
+- Theo dõi session history
+- Thống kê năng suất làm việc
 
-## Learn More
+### 📊 Time Tracking
+- Theo dõi thời gian làm việc trên từng task
+- Phân tích thời gian sử dụng
+- Báo cáo hiệu suất hàng ngày/tuần
 
-To learn more about Next.js, take a look at the following resources:
+### 🎯 Deadline Management
+- Quản lý deadline công việc
+- Timeline view cho deadlines sắp tới
+- Nhắc nhở tự động
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 🎨 Giao diện Người dùng
+- **Dark/Light Mode** hỗ trợ theme
+- **Responsive Design** cho desktop và mobile
+- **Smooth Animations** với Tailwind Animate
+- **Custom Scrollbars** với styling nhất quán
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🆘 Hỗ trợ
 
-## Deploy on Vercel
+Nếu bạn gặp vấn đề hoặc có câu hỏi:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Kiểm tra `Issues` để xem nếu vấn đề đã được báo cáo
+2. Tạo một issue mới với mô tả chi tiết
+3. Bao gồm screenshots nếu có thể
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Gilgamesh ❤️**

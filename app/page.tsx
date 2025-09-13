@@ -1,101 +1,160 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+import { useState, useEffect } from "react"
+import { TaskProvider } from "@/contexts/task-context"
+import { Sidebar } from "@/components/sidebar"
+import { TaskView } from "@/components/task-view"
+import { CalendarView } from "@/components/calendar-view"
+import { AnalyticsView } from "@/components/analytics-view"
+import { AIInsightsPanel } from "@/components/ai-insights-panel"
+import { PomodoroTimer } from "@/components/pomodoro-timer"
+import { TimeTrackingPanel } from "@/components/time-tracking-panel"
+import { DeadlineManager } from "@/components/deadline-manager"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { Moon, Sun, Menu, X } from "lucide-react"
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+type ViewType = "tasks" | "calendar" | "analytics" | "ai-insights" | "time-management"
+
+export default function HomePage() {
+  const [currentView, setCurrentView] = useState<ViewType>("tasks")
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    // Check for saved theme preference or default to light mode
+    const savedTheme = localStorage.getItem("theme")
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      setIsDarkMode(true)
+      document.documentElement.classList.add("dark")
+    }
+
+    // Simulate initial loading
+    const timer = setTimeout(() => setIsLoading(false), 1000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode)
+    if (!isDarkMode) {
+      document.documentElement.classList.add("dark")
+      localStorage.setItem("theme", "dark")
+    } else {
+      document.documentElement.classList.remove("dark")
+      localStorage.setItem("theme", "light")
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <div className="text-center space-y-4">
+          <LoadingSpinner size="lg" className="text-primary" />
+          <div>
+            <h1 className="text-2xl font-bold text-foreground mb-2">StudyFlow</h1>
+            <p className="text-muted-foreground">Loading your productivity dashboard...</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </div>
+    )
+  }
+
+  return (
+    <TaskProvider>
+      <div className="flex h-screen bg-background overflow-hidden">
+        {/* Mobile Sidebar Overlay */}
+        {isSidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-hidden="true"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+        )}
+
+        {/* Sidebar */}
+        <div
+          className={`${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } fixed lg:relative lg:translate-x-0 z-50 transition-transform duration-300 ease-in-out`}
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+          <Sidebar currentView={currentView} onViewChange={setCurrentView} />
+        </div>
+
+        <main className="flex-1 flex flex-col min-w-0">
+          {/* Header */}
+          <header className="border-b border-border bg-card/80 backdrop-blur-sm px-4 lg:px-6 py-4 sticky top-0 z-30">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="lg:hidden mr-2"
+                  onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                  aria-label="Toggle sidebar"
+                >
+                  {isSidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                </Button>
+                <div>
+                  <h1 className="text-xl lg:text-2xl font-bold text-foreground">StudyFlow</h1>
+                  <p className="text-xs lg:text-sm text-muted-foreground hidden sm:block">
+                    Smart task management for students
+                  </p>
+                </div>
+              </div>
+
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={toggleTheme}
+                className="ml-auto bg-transparent transition-all hover:bg-accent"
+                aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </Button>
+            </div>
+          </header>
+
+          {/* Main Content */}
+          <div className="flex-1 overflow-hidden">
+            {currentView === "tasks" && <TaskView />}
+            {currentView === "calendar" && <CalendarView />}
+            {currentView === "analytics" && <AnalyticsView />}
+            {currentView === "ai-insights" && <AIInsightsPanel />}
+            {currentView === "time-management" && (
+              <div className="h-full overflow-y-auto">
+                <Tabs defaultValue="pomodoro" className="h-full">
+                  <div className="border-b border-border px-4 lg:px-6 py-4 bg-card/50">
+                    <TabsList className="grid w-full grid-cols-3 max-w-md">
+                      <TabsTrigger value="pomodoro" className="text-xs lg:text-sm">
+                        Pomodoro
+                      </TabsTrigger>
+                      <TabsTrigger value="tracking" className="text-xs lg:text-sm">
+                        Tracking
+                      </TabsTrigger>
+                      <TabsTrigger value="deadlines" className="text-xs lg:text-sm">
+                        Deadlines
+                      </TabsTrigger>
+                    </TabsList>
+                  </div>
+                  <TabsContent value="pomodoro" className="p-4 lg:p-6 mt-0">
+                    <PomodoroTimer />
+                  </TabsContent>
+                  <TabsContent value="tracking" className="p-4 lg:p-6 mt-0">
+                    <TimeTrackingPanel />
+                  </TabsContent>
+                  <TabsContent value="deadlines" className="p-4 lg:p-6 mt-0">
+                    <DeadlineManager />
+                  </TabsContent>
+                </Tabs>
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+    </TaskProvider>
+  )
 }
